@@ -13,6 +13,7 @@ pipeline {
 	environment {
 		IMAGE        = 'gotools'
 		BRANCH_LOWER = "${BRANCH_NAME.toLowerCase().replaceAll('/', '-')}"
+		GOPROXY      = 'https://athens.jc21.com,https://proxy.golang.org,direct'
 	}
 	stages {
 		stage('Environment') {
@@ -46,7 +47,10 @@ pipeline {
 			steps {
 				withCredentials([usernamePassword(credentialsId: 'jc21-dockerhub', passwordVariable: 'DOCKER_PASS', usernameVariable: 'DOCKER_USER')]) {
 					sh 'docker login -u "${DOCKER_USER}" -p "${DOCKER_PASS}"'
-					sh "./scripts/buildx --push -t docker.io/jc21/${IMAGE}:${BUILD_TAG}"
+					sh '''./scripts/buildx \\
+						--push \\
+						-t docker.io/jc21/${IMAGE}:${BUILD_TAG}
+					'''
 				}
 			}
 		}

@@ -11,6 +11,8 @@ RUN echo "fs.file-max = 65535" > /etc/sysctl.conf
 WORKDIR /workspace
 
 ARG TARGETPLATFORM
+ARG GOPROXY
+ENV GOPROXY="${GOPROXY:-}"
 
 # Gotools
 COPY scripts /scripts
